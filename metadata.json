@@ -1,0 +1,5 @@
+{
+  "name": "AI任务指挥中心",
+  "description": "高效的游戏操作管理仪表板，具有实时监控、批量控制和实时日志流功能。",
+  "requestFramePermissions": []
+}

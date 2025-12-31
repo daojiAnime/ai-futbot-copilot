@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>任务指挥中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: ["class"],
+        theme: {
+          container: {
+            center: true,
+            padding: "2rem",
+            screens: {
+              "2xl": "1400px",
+            },
+          },
+          extend: {
+            screens: {
+              'xs': '480px',
+            },
+            fontFamily: {
+              sans: ['Inter', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              border: "hsl(var(--border))",
+              input: "hsl(var(--input))",
+              ring: "hsl(var(--ring))",
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              primary: {
+                DEFAULT: "hsl(var(--primary))",
+                foreground: "hsl(var(--primary-foreground))",
+                hover: "hsl(var(--primary) / 0.9)",
+              },
+              secondary: {
+                DEFAULT: "hsl(var(--secondary))",
+                foreground: "hsl(var(--secondary-foreground))",
+              },
+              destructive: {
+                DEFAULT: "hsl(var(--destructive))",
+                foreground: "hsl(var(--destructive-foreground))",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted))",
+                foreground: "hsl(var(--muted-foreground))",
+              },
+              accent: {
+                DEFAULT: "hsl(var(--accent))",
+                foreground: "hsl(var(--accent-foreground))",
+              },
+              popover: {
+                DEFAULT: "hsl(var(--popover))",
+                foreground: "hsl(var(--popover-foreground))",
+              },
+              card: {
+                DEFAULT: "hsl(var(--card))",
+                foreground: "hsl(var(--card-foreground))",
+              },
+              // Custom semantic colors
+              success: {
+                DEFAULT: "#10b981", // Emerald 500
+                foreground: "#ffffff",
+              },
+              warning: {
+                DEFAULT: "#f59e0b", // Amber 500
+                foreground: "#ffffff",
+              },
+              // Added status colors for badges and buttons
+              status: {
+                success: "#059669", // Emerald 600
+                successBg: "#ecfdf5", // Emerald 50
+                successBorder: "#a7f3d0", // Emerald 200
+                error: "#dc2626", // Red 600
+                errorBg: "#fef2f2", // Red 50
+                errorBorder: "#fecaca", // Red 200
+                warning: "#d97706", // Amber 600
+                warningBg: "#fffbeb", // Amber 50
+                warningBorder: "#fde68a", // Amber 200
+              }
+            },
+            borderRadius: {
+              lg: "var(--radius)",
+              md: "calc(var(--radius) - 2px)",
+              sm: "calc(var(--radius) - 4px)",
+            },
+            keyframes: {
+              "accordion-down": {
+                from: { height: 0 },
+                to: { height: "var(--radix-accordion-content-height)" },
+              },
+              "accordion-up": {
+                from: { height: "var(--radix-accordion-content-height)" },
+                to: { height: 0 },
+              },
+              "slide-up": {
+                '0%': { transform: 'translate(-50%, 100%)', opacity: '0' },
+                '100%': { transform: 'translate(-50%, 0)', opacity: '1' },
+              },
+              "scale-in": {
+                '0%': { opacity: '0', transform: 'scale(0.95)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              }
+            },
+            animation: {
+              "accordion-down": "accordion-down 0.2s ease-out",
+              "accordion-up": "accordion-up 0.2s ease-out",
+              "slide-up": "slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+              "scale-in": "scale-in 0.1s ease-out",
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      :root {
+        --background: 0 0% 100%;       /* White */
+        --foreground: 240 10% 3.9%;    /* Zinc 950 */
+        --card: 0 0% 100%;
+        --card-foreground: 240 10% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 240 10% 3.9%;
+        --primary: 221.2 83.2% 53.3%;  /* Blue 600 - keeping blue as primary based on screenshot */
+        --primary-foreground: 210 40% 98%;
+        --secondary: 240 4.8% 95.9%;   /* Zinc 100 */
+        --secondary-foreground: 240 5.9% 10%;
+        --muted: 240 4.8% 95.9%;
+        --muted-foreground: 240 3.8% 46.1%;
+        --accent: 240 4.8% 95.9%;
+        --accent-foreground: 240 5.9% 10%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 240 5.9% 90%;        /* Zinc 200 */
+        --input: 240 5.9% 90%;
+        --ring: 240 5% 64.9%;
+        --radius: 0.5rem;
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      /* Custom Scrollbar to match Shadcn */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: hsl(var(--border)); 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: hsl(var(--muted-foreground) / 0.5); 
+      }
+
+      /* Custom Checkbox Implementation to mimic Shadcn Checkbox */
+      .shadcn-checkbox {
+        appearance: none;
+        background-color: white;
+        margin: 0;
+        font: inherit;
+        color: currentColor;
+        width: 1.15rem;
+        height: 1.15rem;
+        border: 1px solid hsl(var(--border));
+        border-radius: calc(var(--radius) - 4px);
+        display: grid;
+        place-content: center;
+        transition: all 150ms ease-in-out;
+        cursor: pointer;
+      }
+
+      .shadcn-checkbox::before {
+        content: "";
+        width: 0.65em;
+        height: 0.65em;
+        transform: scale(0);
+        transition: 120ms transform ease-in-out;
+        box-shadow: inset 1em 1em white;
+        background-color: white;
+        transform-origin: center;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      }
+
+      .shadcn-checkbox:checked {
+        background-color: hsl(var(--primary));
+        border-color: hsl(var(--primary));
+      }
+
+      .shadcn-checkbox:checked::before {
+        transform: scale(1);
+      }
+      
+      .shadcn-checkbox:focus-visible {
+        outline: 2px solid hsl(var(--ring));
+        outline-offset: 2px;
+      }
+      
+      /* Hide Recharts default tooltip border */
+      .recharts-tooltip-wrapper .recharts-default-tooltip {
+        border: 1px solid hsl(var(--border)) !important;
+        border-radius: var(--radius) !important;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+      }
+
+      /* Markdown Styles */
+      .markdown-body {
+        font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+        font-size: 13px;
+        line-height: 1.6;
+        word-wrap: break-word;
+      }
+      .markdown-body p { margin-bottom: 8px; }
+      .markdown-body p:last-child { margin-bottom: 0; }
+      .markdown-body h1, .markdown-body h2, .markdown-body h3 { 
+        font-weight: 600; 
+        margin-top: 16px; 
+        margin-bottom: 8px; 
+        line-height: 1.25; 
+      }
+      .markdown-body h1 { font-size: 1.5em; border-bottom: 1px solid #eaecef; padding-bottom: 0.3em; }
+      .markdown-body h2 { font-size: 1.25em; border-bottom: 1px solid #eaecef; padding-bottom: 0.3em; }
+      .markdown-body h3 { font-size: 1.1em; }
+      .markdown-body ul, .markdown-body ol { padding-left: 2em; margin-bottom: 8px; list-style-type: disc;}
+      .markdown-body ol { list-style-type: decimal; }
+      .markdown-body code {
+        padding: 0.2em 0.4em;
+        margin: 0;
+        font-size: 85%;
+        background-color: rgba(27,31,35,0.05);
+        border-radius: 3px;
+        font-family: ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace;
+      }
+      .markdown-body pre {
+        padding: 12px;
+        overflow: auto;
+        font-size: 85%;
+        line-height: 1.45;
+        background-color: #f6f8fa;
+        border-radius: 3px;
+        margin-bottom: 8px;
+      }
+      .markdown-body pre code {
+        display: inline;
+        max-width: auto;
+        padding: 0;
+        margin: 0;
+        overflow: visible;
+        line-height: inherit;
+        word-wrap: normal;
+        background-color: transparent;
+        border: 0;
+      }
+      .markdown-body blockquote {
+        padding: 0 1em;
+        color: #6a737d;
+        border-left: 0.25em solid #dfe2e5;
+        margin: 0 0 8px 0;
+      }
+      .markdown-body strong { font-weight: 600; }
+      .markdown-body a { color: #0366d6; text-decoration: none; }
+      .markdown-body a:hover { text-decoration: underline; }
+      
+      .dark .markdown-body code { background-color: rgba(110, 118, 129, 0.4); color: #e6edf3; }
+      .dark .markdown-body pre { background-color: #161b22; }
+      .dark .markdown-body blockquote { color: #8b949e; border-left-color: #30363d; }
+      .dark .markdown-body a { color: #58a6ff; }
+      .dark .markdown-body h1, .dark .markdown-body h2 { border-bottom-color: #21262d; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0?deps=react@18.3.1",
+    "recharts": "https://esm.sh/recharts@2.12.2?deps=react@18.3.1,react-dom@18.3.1",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "clsx": "https://esm.sh/clsx",
+    "tailwind-merge": "https://esm.sh/tailwind-merge",
+    "markdown-it": "https://esm.sh/markdown-it@14.1.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body class="bg-background text-foreground overflow-hidden h-screen w-screen selection:bg-primary/20 selection:text-primary">
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+  </body>
+</html>
